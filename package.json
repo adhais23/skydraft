@@ -1,0 +1,1 @@
+{"license":"MIT","name":"skydraft","private":true,"scripts":{"serve":"python3 -m http.server 8080","test":"node --test tests/draft.test.mjs"},"type":"module","version":"1.0.0"}

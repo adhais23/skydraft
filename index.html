@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkyDraft — LoL Macro Scouting & Fearless Draft Manager</title><style>
+body{font-family:system-ui,sans-serif;max-width:920px;margin:2rem auto;padding:0 1rem;line-height:1.55;background:#0b1220;color:#e8eef7}
+.card{background:#131d31;border:1px solid #26365a;border-radius:14px;padding:1rem 1.25rem;margin:1rem 0}
+button{background:#2f6fed;color:#fff;border:0;border-radius:8px;padding:.55rem 1rem;cursor:pointer;margin:.2rem}
+pre{white-space:pre-wrap;background:#0e1626;padding:1rem;border-radius:10px}.small{color:#9db2d0;font-size:.9rem}</style></head><body>
+<h1>🛩️ SkyDraft</h1><p>Category 2 prototype: macro scouting &amp; Fearless-draft management for League of Legends coaches.
+Sample picks are fictional archetypes — coaches enter their own champion names. No Riot assets. GRID data optional, not used.</p>
+<div class="card"><h2>Demo: commit Game 1, then try to re-pick</h2>
+<button id="g1">Commit Game 1 draft</button><button id="g2">Try re-picking a locked pick (Fearless)</button>
+<button id="score">Score Blue composition + macro plan</button><button id="scout">Scouting report (sample)</button>
+<pre id="out">Ready.</pre></div>
+<p class="small">Built as a dependency-free web app so judges can run it anywhere: open this file or serve the folder.
+JetBrains tooling note: see AI_SHOWCASE.md — WebStorm/Junie session must be completed after registration trial codes arrive; not claimed yet.</p>
+<script type="module">
+import { SAMPLE_POOL, createSeries, commitGame, scoreComposition, macroPlan, scoutingReport } from './src/draft.mjs';
+const by = n => SAMPLE_POOL.find(p => p.name.startsWith(n));
+const series = createSeries({ fearless: true });
+const blue = [by('Pick A'), by('Pick B'), by('Pick F'), by('Pick D'), by('Pick E')];
+const red = [by('Pick G'), by('Pick H'), by('Pick C')];
+const out = document.getElementById('out');
+g1.onclick = () => out.textContent = JSON.stringify(commitGame(series, blue, red), null, 2);
+g2.onclick = () => out.textContent = JSON.stringify(commitGame(series, [by('Pick A')], [by('Pick E')]), null, 2);
+score.onclick = () => out.textContent = JSON.stringify({ score: scoreComposition(blue, red), macroPlan: macroPlan(blue, red) }, null, 2);
+scout.onclick = () => out.textContent = JSON.stringify(scoutingReport('Fictional FC', [
+  { picks: ['Pick A (fictional)', 'Pick B (fictional)'], result: 'W' },
+  { picks: ['Pick A (fictional)', 'Pick C (fictional)'], result: 'W' },
+  { picks: ['Pick D (fictional)'], result: 'L' }]), null, 2);
+</script></body></html>
